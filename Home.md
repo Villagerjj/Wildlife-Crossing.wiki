@@ -2,6 +2,8 @@
 
 This is a WIP, so a few errors are expected. 
 
+you can check out the [Game Design Doc](https://docs.google.com/document/d/e/2PACX-1vT6_3VUmTFQSF6dBr8j_E087HbeNiCM7niGewqpc7j3mJ5HzrQnb7AkolUQI753BF2O47Tqo_BbGkiZ/pub) here!
+
 ## DISCLAIMERS
 
 This game is NOT affiliated with https://acwildlife.com/
