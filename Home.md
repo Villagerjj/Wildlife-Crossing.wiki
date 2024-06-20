@@ -1,6 +1,6 @@
 # **Welcome to the Wildlife Crossing wiki!**
 
-This is a WIP, so a few errors might be expected. 
+This is a WIP, so a few errors are expected. 
 
 ## DISCLAIMERS
 
