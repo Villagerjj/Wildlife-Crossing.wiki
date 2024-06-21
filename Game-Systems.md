@@ -81,7 +81,7 @@ None
 * instanced_scene - for quick transitions
 
 ## Variables 
-enum TransitionType = {
+* enum TransitionType = {
 FADE_TO_BLACK,
 FADE_TO_WHITE,
 SHRINK_CIRCLE,
@@ -114,8 +114,8 @@ States:
 
 
 ## Variables 
-current_state : GameStates
-enum GameStates = {
+* current_state : GameStates
+* enum GameStates = {
 TITLE_SCREEN,
 PLAYER_HOUSE,
 VILLAGER_HOUSE,
