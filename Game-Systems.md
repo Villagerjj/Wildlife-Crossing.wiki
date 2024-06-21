@@ -21,53 +21,79 @@ Dependencies - a list of systems required for this system to work
 
 # TimeManager
 emits signals upon 1 minute, hour, day, or month change
-* year_changed
-* month_changed
-* day_changed
-* hour_changed
-* minute_changed
+
 ## Listen Signals
+None
 
 ## Emit Signals
-
+* year_changed(time : Dictionary)
+* month_changed(time : Dictionary)
+* day_changed(time : Dictionary)
+* hour_changed(time : Dictionary)
+* minute_changed(time : Dictionary)
 
 ## Variables 
+* old_time : Dictionary
+* new_time : Dictionary
+* time : Dictionary
 
 ## Functions
+* set_time(year : int, month : int, day : int, hour : int, minute : int)
 
 ## Dependencies
+None
 
-# Sound Manager
+# SoundManager
 Responsible for hourly chimes, hourly music, and playing music from music players
 Note: I might make music players play the music themselves, so when you walk away, the music gets quieter on them
+
 ## Listen Signals
+* hour_changed(time : Dictionary)
 
 ## Emit Signals
-
+None
 
 ## Variables 
+None
 
 ## Functions
+* _on_TimeManager_hour_changed(time : Dictionary) - used for initiating the bell chime, and queuing the next hourly theme
+* play_music(song : Music) - might remove in favor of the note above
+* stop_music() - this stops ambient music for things like cutscenes
+* resume_music() - continues the music when requested
 
 ## Dependencies
+TimeManager - needed for hourly updates
 
-# Scene Transition System
+# SceneTransitionManager
 This will be used for transitioning from various scenes in the game.
 For example: entering your house, loading up your town, entering a building
 
 These all need a new scene to either be:
 Instanced: this is good if entering buildings, practically no load times, will have to define info such as the door position within the instanced scene to allow a seamless transfer between the rooms
 Loaded into: for things such as loading into your town from the title screen
+
 ## Listen Signals
+None
 
 ## Emit Signals
-
+* loading_scene - for big gamemode changes
+* instanced_scene - for quick transitions
 
 ## Variables 
+enum TransitionType = {
+FADE_TO_BLACK,
+FADE_TO_WHITE,
+SHRINK_CIRCLE,
+GROW_CIRCLE
+}
 
 ## Functions
+* load_scene(scene_path : String, transition : TransitionType = TransitionType.SHRINK_CIRCLE, new_state : StateManager.GameStates) - loads a whole new scene hierarchy from a file
+* instance_scene(scene_path : String, transition : TransitionType = TransitionType.SHRINK_CIRCLE, door_position : Vector2i, new_state : StateManager.GameStates) - needs the next scene's door position for properly placing the scene relative to the player's position.
 
 ## Dependencies
+* StateManager - grab the Enum for possible game states.
 
 # State Manager 
 This is what will keep track of if the player is in a menu, their town, in a building, in an editable building, etc…
@@ -81,20 +107,23 @@ Exit
 
 States:
 
-TitleScreen,
-PlayerHouse,
-VillagerHouse,
-Shop - Loads the TransactionManager
-Town,
-Menu,
-Dialogue
+
 ## Listen Signals
 
 ## Emit Signals
 
 
 ## Variables 
-
+current_state : GameStates
+enum GameStates = {
+TITLE_SCREEN,
+PLAYER_HOUSE,
+VILLAGER_HOUSE,
+SHOP,
+TOWN,
+MENU,
+DIALOGUE
+}
 ## Functions
 
 ## Dependencies
