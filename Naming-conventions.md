@@ -19,7 +19,8 @@ For variables, Godot generally follows the snake_case convention, which is commo
 
 ## Member Variables
 as a reminder A member variable is the variable you declare in a class definition. this would be used in the Item Resource Class, or Event Resource Class
-Member variable use snake_case, often prefixed with an underscore to differentiate them from local variables within methods.
+
+Member variables use snake_case, often prefixed with an underscore to differentiate them from local variables within methods.
 
 **Examples:**
 * _current_scene
@@ -33,6 +34,18 @@ Constants are usually written in all uppercase with words separated by underscor
 * MAX_HEALTH
 * GAME_STATE_TITLE
 * ITEM_TYPE_WEAPON
+
+## Enums
+Enums use PascalCase for the enum name itself and all uppercase with underscores for the individual enum values.
+
+**Example:**
+`enum GameState {`
+    `TITLE_SCREEN,`
+    `MAIN_MENU,`
+    `IN_GAME,`
+    `PAUSE_MENU,`
+    `GAME_OVER`
+`}`
 
 ## Functions
 Function names use snake_case.
