@@ -59,9 +59,17 @@ Function names use snake_case.
 Signal names also use snake_case to remain consistent with function and variable naming.
 
 **Examples:**
-state_changed
-item_picked_up
-npc_interacted
+* state_changed
+* item_picked_up
+* npc_interacted
+
+## Signal Functions
+When connecting functions to signals in Godot, it's common to use the naming convention that clearly indicates the purpose of the function and its relationship to the signal. A typical pattern is to use the _on_SenderName_SignalName format. This helps make the code self-documenting, showing which node emitted the signal and what signal was emitted.
+
+**Examples:**
+* _on_TimeManager_TimePassed()
+* _on_EventManager_UpdateNPCs()
+* _on_SuperMario_Jump()
 
 ## Class Names
 Class names use PascalCase, similar to autoloads.
