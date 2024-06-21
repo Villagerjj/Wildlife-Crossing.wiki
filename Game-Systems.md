@@ -17,65 +17,7 @@ Functions - a list of functions provided
 Dependencies - a list of systems required for this system to work
 
 
-## Naming conventions
-these are the naming conventions that godot uses for various thingies, make sure to follow them! 
 
-### Autoloads (Singletons)
-Autoloads in Godot are usually named in PascalCase. This helps distinguish them from local variables and makes it clear that they are globally accessible singleton instances.
-
-**Examples:**
-* StateManager
-* SceneManager
-* InputManager
-
-### Variables
-For variables, Godot generally follows the snake_case convention, which is common in GDScript and helps improve readability.
-
-**Examples:**
-* current_state
-* player_position
-* npc_list
-
-### Member Variables
-as a reminder A member variable is the variable you declare in a class definition. this would be used in the Item Resource Class, or Event Resource Class
-Member variable use snake_case, often prefixed with an underscore to differentiate them from local variables within methods.
-
-**Examples:**
-* _current_scene
-* _inventory_items
-* _is_jumping
-
-### Constants
-Constants are usually written in all uppercase with words separated by underscores.
-
-**Examples:**
-* MAX_HEALTH
-* GAME_STATE_TITLE
-* ITEM_TYPE_WEAPON
-
-### Functions
-Function names use snake_case.
-
-**Examples:**
-* get_player_position()
-* move_npc()
-* load_scene()
-
-### Signals
-Signal names also use snake_case to remain consistent with function and variable naming.
-
-**Examples:**
-state_changed
-item_picked_up
-npc_interacted
-
-### Class Names
-Class names use PascalCase, similar to autoloads.
-
-**Examples:**
-* PlayerCharacter
-* InventoryItem
-* DialogueSystem
 
 # Time System
 emits signals upon 1 minute, hour, day, or month change
