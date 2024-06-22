@@ -10,11 +10,11 @@ I plan on going into detail on every single system in the game, especially for t
 I will leave enough details that anyone with some basic Godot knowledge should be able to implement. Each system will contain a list of functions, and a bit of pseudo code to give a hint on how it was (or will be) implemented. real code will be provided when possible.
 
 each entry will have these points:
-Listen Signals - listen for a specific signal
-Emit Signals - emit a specific signal
-Variables - a list of info this system will need to keep track of
-Functions - a list of functions provided
-Dependencies - a list of systems required for this system to work
+* Listen Signals - listen for a specific signal
+* Emit Signals - emit a specific signal
+* Variables - a list of info this system will need to keep track of
+* Functions - a list of functions provided
+* Dependencies - a list of systems required for this system to work
 
 
 
