@@ -128,18 +128,6 @@ DIALOGUE
 
 ## Dependencies
 
-# Villager Database
-a database created using a custom resource called "Villager" that contains all data for a villager (name, 3D model, textures, clothing, personality, catchphrase, etc..
-## Listen Signals
-
-## Emit Signals
-
-
-## Variables 
-
-## Functions
-
-## Dependencies
 
 # Villager Setup System
 This is the system that sets up the villager's in the player's town. it is also called when a new villager moves in. it will create an entry for each villager, and give it variables for things such as: target_position, home location, last time talked to the player, friendship value (probably a list of friendships with all villagers, player included), mood, and what ever the villagers might need to move about. (if you have a better idea for implementing this, please tell me!)
@@ -167,18 +155,7 @@ allows for other systems to access and modify villagers
 
 ## Dependencies
 
-# Event Database
-a simple custom resource called "Event", allows me to create a new event by defining the event name, time, date, weather, and potentially some form of setup script to set the town up.
-## Listen Signals
 
-## Emit Signals
-
-
-## Variables 
-
-## Functions
-
-## Dependencies
 
 # Task Scheduler
 This is the system that gets called every day. the task Scheduler gives each villager a list of tasks based on the current day
@@ -309,29 +286,7 @@ might be a bit outdated, but I certainly would like to include it in my game. it
 
 ## Dependencies
 
-# Item Database
-(useful ref: https://docs.google.com/spreadsheets/d/14CdvRHy0Bpm5qkbBYSGRJAytu4UqOKXcatMTBOf3PAU/edit?gid=0#gid=0) a custom resource called "Item", it has the following data: Name, 3D model, 2D icon, Buy Price, Sell Price, Size (2x1, 1x1, etc..), Color, Droppable_Indoors, Droppable_Outdoors, Surface, Placeable_on_Surface, interaction (Storage, Sit, Sleep, Music Player, Play, Toggle), Can_Donate. extra features are added on when using subclasses: Furniture, RoomPaper, Clothing, Tool, Stationery, Fossil, Music, Critter, Food
 
-Furniture: Rotate?
-RoomPaper: Adds "Spread on Wall"/"Roll out on floor" option, Wall/Floor (bool), texture (the texture that goes on the wall/floor)
-Clothing: Adds "Wear" option, ClothingType(Hat, Mask, Long Shirt, T-Shirt, Pants, Shorts, Shoes, Dress), Texture. note: in the future, I can extend the class even further to add a 3D model slot for the various different types in New Leaf. for now, I want to stick with the GameCube approach
-Tool: Adds "Equip" option, 3D model, ToolType (Shovel, Net, Fishing Rod, Axe, Watering Can), Golden?
-Stationary: adds the "Write Letter"/"Read Letter"/"Toss away" option, texture, new?, read?, gift?, gift (path to the gift slot (since this is premade data))
-Fossil: Can make the item opprasable at the museum
-Music: can be inserted into a music player, song (path to song file)
-Critter: adds "Release" option, Type(Fish/Bug). the type determines the possibility of release
-Food: makes it so you can eat the item, does not add any extra effects
-
-## Listen Signals
-
-## Emit Signals
-
-
-## Variables 
-
-## Functions
-
-## Dependencies
 
 # UI Manager
 the system that lets almost any function load up any kind of menu. the menu has to be premade, however, for some menus you can set different titles and backgrounds. each menu will be a scene in a menu directory. the scenes could either be cached on start, or I can hard code the lists of menus. better yet, I could make a menu resource and pass it into the menu loader instead of asking the Menu system to fetch it. I will do a deeper dive later
