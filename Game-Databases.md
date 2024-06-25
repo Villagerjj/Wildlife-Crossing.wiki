@@ -52,7 +52,7 @@ a simple custom resource called "Event", think of things such as Christmas, Hall
 * Surface
 * Placeable_on_Surface
 * interaction (Storage, Sit, Sleep, Music Player, Play, Toggle)
-* Can_Donate
+* Can_Donate - would the museum accept this? (registers into the Encyclopedia Database)
 
 ## Subclasses
 * **Furniture:** Rotate?
@@ -60,9 +60,22 @@ a simple custom resource called "Event", think of things such as Christmas, Hall
 * **Clothing:** Adds "Wear" option, ClothingType(Hat, Mask, Long Shirt, T-Shirt, Pants, Shorts, Shoes, Dress), Texture. note: in the future, I can extend the class even further to add a 3D model slot for the various different types in New Leaf. for now, I want to stick with the GameCube approach
 * **Tool:** Adds "Equip" option, 3D model, ToolType (Shovel, Net, Fishing Rod, Axe, Watering Can), Golden?
 * **Stationary:** adds the "Write Letter"/"Read Letter"/"Toss away" option, texture, new?, read?, gift?, gift (path to the gift slot (since this is premade data))
-* **Fossil:** Can make the item opprasable at the museum
+* **Fossil:** Can make the item appraisable at the museum - this is disabled once appraised
 * **Music:** can be inserted into a music player, song (path to song file)
 * **Critter:** adds "Release" option, Type(Fish/Bug). the type determines the possibility of release
 * **Food:** makes it so you can eat the item, does not add any extra effects
 
 ## Dependencies
+* None
+
+# Encyclopedia Database
+A database with all of the bug, fish, and fossil entries. this is used to populate the player's encyclopedia.
+
+for example, lets say the player downloads a few custom fossils, this database would find those and log them so they properly appear in the player's UI (Because this is the database that gets drawn from)
+
+## Data
+* Item Resource - the item resource file
+* Type - enum Fossil, Fish, Bug
+
+## Dependencies
+* Item Database
