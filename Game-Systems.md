@@ -10,6 +10,7 @@ I plan on going into detail on every single system in the game, especially for t
 I will leave enough details that anyone with some basic Godot knowledge should be able to implement. Each system will contain a list of functions, and a bit of pseudo code to give a hint on how it was (or will be) implemented. real code will be provided when possible.
 
 each entry will have these points:
+* Signal Bus - the signal bus that the signals will be tied too
 * Listen Signals - listen for a specific signal
 * Emit Signals - emit a specific signal
 * Variables - a list of info this system will need to keep track of
@@ -21,6 +22,8 @@ each entry will have these points:
 
 # TimeManager
 emits signals upon 1 minute, hour, day, or month change
+
+## Signal Bus
 
 ## Listen Signals
 None
@@ -47,6 +50,8 @@ None
 Responsible for hourly chimes, hourly music, and playing music from music players
 Note: I might make music players play the music themselves, so when you walk away, the music gets quieter on them
 
+## Signal Bus
+
 ## Listen Signals
 * hour_changed(time : Dictionary)
 
@@ -72,6 +77,8 @@ For example: entering your house, loading up your town, entering a building
 These all need a new scene to either be:
 Instanced: this is good if entering buildings, practically no load times, will have to define info such as the door position within the instanced scene to allow a seamless transfer between the rooms
 Loaded into: for things such as loading into your town from the title screen
+
+## Signal Bus
 
 ## Listen Signals
 None
@@ -107,6 +114,7 @@ Exit
 
 States:
 
+## Signal Bus
 
 ## Listen Signals
 
@@ -131,6 +139,9 @@ DIALOGUE
 
 # Villager Setup System
 This is the system that sets up the villager's in the player's town. it is also called when a new villager moves in. it will create an entry for each villager, and give it variables for things such as: target_position, home location, last time talked to the player, friendship value (probably a list of friendships with all villagers, player included), mood, and what ever the villagers might need to move about. (if you have a better idea for implementing this, please tell me!)
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -144,10 +155,12 @@ This is the system that sets up the villager's in the player's town. it is also 
 
 # Villager Manager
 allows for other systems to access and modify villagers
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
-
 
 ## Variables 
 
@@ -159,6 +172,8 @@ allows for other systems to access and modify villagers
 
 # Task Scheduler
 This is the system that gets called every day. the task Scheduler gives each villager a list of tasks based on the current day
+
+## Signal Bus
 
 ## Listen Signals
 
@@ -174,6 +189,8 @@ This is the system that gets called every day. the task Scheduler gives each vil
 # Internal Villager Schedule System
 Each villager has an internal schedule database. Villagers will check every minute for a change in their schedule, and if found, pathfind to it.
 
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -187,6 +204,9 @@ Each villager has an internal schedule database. Villagers will check every minu
 
 # Town Manager
 This is responsible for managing any special events in town, for example, an event could trigger some special NPCs to spawn, or a tent could appear. this system will also be used for things like Nunk's shop renovations  This System is also responsible for the trees growing, flowers, weeds, and rocks spawning 
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -212,6 +232,9 @@ Town Map
 Villager Houses
 Player Houses
 Town Grid Items (Buildings, trees, items, things that use the grid system)
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -225,6 +248,9 @@ Town Grid Items (Buildings, trees, items, things that use the grid system)
 
 # Quest Manager
 this is a system solely for the player, it keeps track of any current quests
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -238,6 +264,9 @@ this is a system solely for the player, it keeps track of any current quests
 
 # Weather System
 called by the Season Manager (could potentially crunch it down into the season manager) it is not the Weather System's job to determine what weather is called, it has a few different weather types: Rain, Thunder, Snow, Heavy Snow.
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -262,6 +291,9 @@ called once a month (but can be used if going to the island) it updates the text
 The original game had the ability to set custom color palettes for the trees and grass, I am not sure if I should worry about that
 Town Grid System
 this is the system responsible for placing things such as buildings, rocks, trees, dropped player items, etc, this is overlaid on the town acre system
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -275,6 +307,9 @@ this is the system responsible for placing things such as buildings, rocks, tree
 
 # Town Generation/Acre System
 might be a bit outdated, but I certainly would like to include it in my game. it is responsible for creating the town map, and the town layout. this would be more like a function since I do not want this thing autoloaded after town creation. I will just save the town map and layout to memory
+
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -293,6 +328,8 @@ the system that lets almost any function load up any kind of menu. the menu has 
 
 menu types: Inventory, NPC Dialog, Bulletin board, Mail, Mailbox, Storage item, Typing Dialog, Inventory multi select, Sell Dialog
 
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -307,6 +344,8 @@ menu types: Inventory, NPC Dialog, Bulletin board, Mail, Mailbox, Storage item, 
 # Inventory Menu
 this is not really a system that would be autoloaded, but I still need to worry about how to manage the Inventory. First up, I need a cursor/hand to move around the various boxes in the inventory, from items, to the money counter, and secret background changer. I will need a dynamic select menu. (when you select an item, you can do a bunch of different things with it, from dropping, eating, burying, etc..)
 
+## Signal Bus
+
 ## Listen Signals
 
 ## Emit Signals
@@ -320,6 +359,8 @@ this is not really a system that would be autoloaded, but I still need to worry 
 
 # Encyclopedia Manager
 I don't know if I want this to autoload, however, when catching fish or bugs, I would call a function on the EncyclopediaManager to mark the said critter as seen. I can probably get away with a simple array of booleans. I will worry about this later
+
+## Signal Bus
 
 ## Listen Signals
 
@@ -336,23 +377,21 @@ I don't know if I want this to autoload, however, when catching fish or bugs, I 
 I only want this loaded for scenes that are gonna be doing a transaction
 I should probably make some form of “Universal” manager that can easily do high level functions that require interaction with a lot of different systems… I will leave that for later
 
-## This will have functions like:
-
-Sell_Item(item : Item)
-Buy_Item(item : Item)
-Return_Item(item : Item)
-
-Take_Money(amount : int)
-Give_Money(amount : int)
+## Signal Bus
 
 ## Listen Signals
 
 ## Emit Signals
 
-
 ## Variables 
 
 ## Functions
+
+* Sell_Item(item : Item)
+* Buy_Item(item : Item)
+* Return_Item(item : Item)
+* Take_Money(amount : int)
+* Give_Money(amount : int)
 
 ## Dependencies
 
@@ -378,6 +417,8 @@ I will make an Animation Library with a list of animations that EVERY NPC will b
 * UseAxe
 * UseWateringCan
 * more to come
+
+## Signal Bus
 
 ## Listen Signals
 
