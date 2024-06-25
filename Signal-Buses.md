@@ -17,6 +17,9 @@ the signal bus responsible for handling audio related signals
 # GameStateBus
 the signal bus responsible for handling  game state, time, and scene management related signals
 
+# EntityBus
+this is the bus that handles things about villagers, navigation agents, etc.
+
 # UiBus
 the signal bus responsible for handling the UI, such as Dialog, inventory, etc
 
