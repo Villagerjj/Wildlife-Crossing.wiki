@@ -156,6 +156,7 @@ DIALOGUE
 This is the system that sets up the villager's in the player's town. it is also called when a new villager moves in. it will create an entry for each villager, and give it variables for things such as: target_position, home location, last time talked to the player, friendship value (probably a list of friendships with all villagers, player included), mood, and what ever the villagers might need to move about. (if you have a better idea for implementing this, please tell me!)
 
 ## Signal Bus
+EntityBus
 
 ## Listen Signals
 
@@ -172,6 +173,7 @@ This is the system that sets up the villager's in the player's town. it is also 
 allows for other systems to access and modify villagers
 
 ## Signal Bus
+EntityBus
 
 ## Listen Signals
 
@@ -189,6 +191,7 @@ allows for other systems to access and modify villagers
 This is the system that gets called every day. the task Scheduler gives each villager a list of tasks based on the current day
 
 ## Signal Bus
+GameStateBus
 
 ## Listen Signals
 
@@ -202,9 +205,10 @@ This is the system that gets called every day. the task Scheduler gives each vil
 ## Dependencies
 
 # Internal Villager Schedule System
-Each villager has an internal schedule database. Villagers will check every minute for a change in their schedule, and if found, pathfind to it.
+Each villager has an internal schedule database. Villagers will check every minute for a change in their schedule, and if found, path find to it.
 
 ## Signal Bus
+
 
 ## Listen Signals
 
