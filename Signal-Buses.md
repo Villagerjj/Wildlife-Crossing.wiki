@@ -1,4 +1,4 @@
-# Signal Busses
+# Signal Buses
 
 these are autoloaded scripts that are designed to be the middleman for most signals
 
