@@ -24,6 +24,7 @@ each entry will have these points:
 emits signals upon 1 minute, hour, day, or month change
 
 ## Signal Bus
+GameStateBus
 
 ## Listen Signals
 None
@@ -51,6 +52,7 @@ Responsible for hourly chimes, hourly music, and playing music from music player
 Note: I might make music players play the music themselves, so when you walk away, the music gets quieter on them
 
 ## Signal Bus
+AudioBus
 
 ## Listen Signals
 * hour_changed(time : Dictionary)
@@ -68,9 +70,9 @@ None
 * resume_music() - continues the music when requested
 
 ## Dependencies
-TimeManager - needed for hourly updates
+GameStateBus - needed for hourly updates
 
-# SceneTransitionManager
+# SceneManager
 This will be used for transitioning from various scenes in the game.
 For example: entering your house, loading up your town, entering a building
 
@@ -79,12 +81,15 @@ Instanced: this is good if entering buildings, practically no load times, will h
 Loaded into: for things such as loading into your town from the title screen
 
 ## Signal Bus
+GameStateBus
 
 ## Listen Signals
 None
 
 ## Emit Signals
-* loading_scene - for big gamemode changes
+* update_state(state : StateManager.GameStates) - 
+* loading_scene - for big gamestate/mode changes
+* entered_scene - when the next scene has finished loading, and gameplay can resume
 * instanced_scene - for quick transitions
 
 ## Variables 
@@ -102,24 +107,34 @@ GROW_CIRCLE
 ## Dependencies
 * StateManager - grab the Enum for possible game states.
 
-# State Manager 
+# StateManager 
 This is what will keep track of if the player is in a menu, their town, in a building, in an editable building, etc…
 
 This needs to get called before switching the Scene so the exit function can execute.
- Because each state has these functions:
-Enter
-Exit
+
+### Because each state has these functions:
+* Enter
+* Exit
 
 (probably break these into a match statement since this is only ran when entering/exiting a scene)
 
-States:
+## States:
+* TITLE_SCREEN,
+* PLAYER_HOUSE,
+* VILLAGER_HOUSE,
+* SHOP,
+* TOWN,
+* MENU,
+* DIALOGUE
 
 ## Signal Bus
+GameStateBus
 
 ## Listen Signals
+* scene
 
 ## Emit Signals
-
+* enter_new_state
 
 ## Variables 
 * current_state : GameStates
@@ -398,29 +413,12 @@ I should probably make some form of “Universal” manager that can easily do h
 # Animations system
 I will make an Animation Library with a list of animations that EVERY NPC will be able to use. The Skeleton for each NPC MUST BE IDENTICAL
 
-## Basic:
-* Walking
-* WalkingSad
-* WalkingHappy
-* Running
-* Sitting
-* Laying
-* OpenDoor
-* CloseDoor
-* TakeOutTool
-* PickupItemGround
-* PickupItemSurface
-* Eat
-* UseShovel
-* UseFishingRod
-* UseNet
-* UseAxe
-* UseWateringCan
-* more to come
 
 ## Signal Bus
+EntityBus
 
 ## Listen Signals
+* play_animation(animation, entity : scene) - play the specified animation on the specified entity
 
 ## Emit Signals
 
