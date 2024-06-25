@@ -79,3 +79,27 @@ for example, lets say the player downloads a few custom fossils, this database w
 
 ## Dependencies
 * Item Database
+
+# Animation Library
+this is the default entries into the animation library - all villagers use this
+
+## Default:
+* Walking
+* WalkingSad
+* WalkingHappy
+* Running
+* Sitting
+* Laying
+* OpenDoor
+* CloseDoor
+* TakeOutTool
+* PickupItemGround
+* PickupItemSurface
+* Eat
+* UseShovel
+* UseFishingRod
+* UseNet
+* UseAxe
+* UseWateringCan
+* more to come
+
