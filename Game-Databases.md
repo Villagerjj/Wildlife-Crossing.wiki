@@ -1,0 +1,47 @@
+# Game Databases
+these are databases of resource files that define things from villagers, to items!
+
+## Structure
+each entry will have these categories:
+
+* Data - the things this resource tracks
+* Dependencies - other databases, enums, or resources the database might need
+
+
+# Villager Database
+a database created using a custom resource called "Villager" that contains all data for a villager
+
+## Data
+* name
+* 3D model
+* textures
+* clothing
+* personality
+* catchphrase
+
+## Dependencies
+
+# Event Database
+a simple custom resource called "Event", allows me to create a new event by defining the event name, time, date, weather, and potentially some form of setup script to set the town up.
+## Listen Signals
+
+## Data
+
+## Dependencies
+
+# Item Database
+(useful ref: https://docs.google.com/spreadsheets/d/14CdvRHy0Bpm5qkbBYSGRJAytu4UqOKXcatMTBOf3PAU/edit?gid=0#gid=0) a custom resource called "Item", it has the following data: Name, 3D model, 2D icon, Buy Price, Sell Price, Size (2x1, 1x1, etc..), Color, Droppable_Indoors, Droppable_Outdoors, Surface, Placeable_on_Surface, interaction (Storage, Sit, Sleep, Music Player, Play, Toggle), Can_Donate. extra features are added on when using subclasses: Furniture, RoomPaper, Clothing, Tool, Stationery, Fossil, Music, Critter, Food
+
+Furniture: Rotate?
+RoomPaper: Adds "Spread on Wall"/"Roll out on floor" option, Wall/Floor (bool), texture (the texture that goes on the wall/floor)
+Clothing: Adds "Wear" option, ClothingType(Hat, Mask, Long Shirt, T-Shirt, Pants, Shorts, Shoes, Dress), Texture. note: in the future, I can extend the class even further to add a 3D model slot for the various different types in New Leaf. for now, I want to stick with the GameCube approach
+Tool: Adds "Equip" option, 3D model, ToolType (Shovel, Net, Fishing Rod, Axe, Watering Can), Golden?
+Stationary: adds the "Write Letter"/"Read Letter"/"Toss away" option, texture, new?, read?, gift?, gift (path to the gift slot (since this is premade data))
+Fossil: Can make the item opprasable at the museum
+Music: can be inserted into a music player, song (path to song file)
+Critter: adds "Release" option, Type(Fish/Bug). the type determines the possibility of release
+Food: makes it so you can eat the item, does not add any extra effects
+
+## Data
+
+## Dependencies
